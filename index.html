@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Bild-Prompt-Generator für Blogbilder und Social Visuals." />
+    <title>Blog Bild-Prompt-Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Blog Bild-Prompt-Generator</span>
+      </a>
+      <div class="top-actions">
+        <span class="autosave">Einstellungen werden lokal gespeichert</span>
+        <button class="button button-quiet" id="resetButton" type="button">Zurücksetzen</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="intro">
+        <div>
+          <p class="site-label" id="siteLabel">eurolottospielen.org</p>
+          <h1>Starke Bilder für deine Blogartikel.</h1>
+          <p>Erzeuge klare, markengerechte Bild-Prompts ohne Casino-Kitsch, falsche Gewinnversprechen oder zufällige Gestaltung.</p>
+        </div>
+        <div class="profile-picker">
+          <label for="profile">Website-Profil</label>
+          <select id="profile">
+            <option value="eurolotto">Euro-Lotto-Spiele</option>
+            <option value="generic">Neutraler Blog</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <form class="brief-panel" id="promptForm">
+          <div class="section-heading">
+            <span class="step">01</span>
+            <div>
+              <h2>Bild-Briefing</h2>
+              <p>Was soll das Bild für den Artikel leisten?</p>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="topic">Artikelthema</label>
+            <input id="topic" name="topic" type="text" placeholder="z. B. Eurojackpot spielen: Anleitung für Anfänger" />
+          </div>
+
+          <div class="field full">
+            <label for="keyword">Hauptkeyword</label>
+            <input id="keyword" name="keyword" type="text" placeholder="z. B. Eurojackpot spielen" />
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="imageType">Bildtyp</label>
+              <select id="imageType" name="imageType">
+                <option value="featured">Beitragsbild</option>
+                <option value="section">Bild im Artikel</option>
+                <option value="infographic">Infografik</option>
+                <option value="social">Social-Media-Bild</option>
+                <option value="pinterest">Pinterest-Pin</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aspectRatio">Seitenverhältnis</label>
+              <select id="aspectRatio" name="aspectRatio">
+                <option value="16:9">16:9 · Blog & YouTube</option>
+                <option value="4:3">4:3 · Artikelbild</option>
+                <option value="1:1">1:1 · Social Media</option>
+                <option value="4:5">4:5 · Instagram</option>
+                <option value="2:3">2:3 · Pinterest</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="focus">Visueller Fokus</label>
+            <textarea id="focus" name="focus" rows="3" placeholder="z. B. moderner Eurojackpot-Spielschein, Kugeln und europäische Atmosphäre"></textarea>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="style">Bildstil</label>
+              <select id="style" name="style">
+                <option value="editorial">Seriöses Editorial-Foto</option>
+                <option value="illustration">Moderne Illustration</option>
+                <option value="infographic">Klare Infografik</option>
+                <option value="premium">Hochwertiges 3D-Visual</option>
+                <option value="minimal">Minimalistisch</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="model">Ziel-Modell</label>
+              <select id="model" name="model">
+                <option value="imagegen">ChatGPT ImageGen</option>
+                <option value="midjourney">Midjourney</option>
+                <option value="flux">Flux</option>
+                <option value="ideogram">Ideogram</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="textOverlay">Text im Bild <span>optional</span></label>
+            <input id="textOverlay" name="textOverlay" type="text" placeholder="z. B. Eurojackpot einfach erklärt" />
+            <small>Für Beitragsbilder ist ein Bild ohne Text meist flexibler.</small>
+          </div>
+
+          <div class="field full">
+            <label for="extra">Zusätzliche Wünsche <span>optional</span></label>
+            <textarea id="extra" name="extra" rows="2" placeholder="z. B. Platz für Überschrift links, warme Abendstimmung"></textarea>
+          </div>
+
+          <button class="button button-primary" type="submit">Bild-Prompt erstellen</button>
+        </form>
+
+        <section class="result-panel">
+          <div class="section-heading">
+            <span class="step">02</span>
+            <div>
+              <h2>Fertiger Prompt</h2>
+              <p>Direkt im Bildmodell verwenden oder noch feinjustieren.</p>
+            </div>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-visual" aria-hidden="true">
+              <span class="ball ball-one">5</span>
+              <span class="ball ball-two">12</span>
+              <span class="ball ball-three">27</span>
+            </div>
+            <h3>Dein Bild beginnt mit einem guten Briefing.</h3>
+            <p>Fülle links mindestens das Artikelthema aus. Der Prompt wird passend zu Website, Format und Bildmodell aufgebaut.</p>
+          </div>
+
+          <div class="result-content" id="resultContent" hidden>
+            <div class="prompt-toolbar">
+              <span id="promptMeta">ChatGPT ImageGen · 16:9</span>
+              <button class="button button-copy" id="copyButton" type="button">Prompt kopieren</button>
+            </div>
+            <textarea class="prompt-output" id="promptOutput" aria-label="Generierter Bild-Prompt"></textarea>
+            <div class="quality-check">
+              <h3>Automatisch berücksichtigt</h3>
+              <ul id="qualityList"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Prompt kopiert</div>
+    <script src="app.js"></script>
+  </body>
+</html>
